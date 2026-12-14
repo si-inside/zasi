@@ -50,13 +50,17 @@ img{max-width:100%;height:auto;display:block}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
 
 /* Hero */
-.hero{background:var(--green);color:#f3f7f4;padding-top:clamp(36px,5vw,64px);padding-bottom:0;overflow:hidden;isolation:isolate}
+.hero{background:var(--green);color:#f3f7f4;padding-top:clamp(16px,2vw,24px);padding-bottom:0;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
  background:radial-gradient(60% 70% at 85% 30%,rgba(224,100,79,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(31,110,84,.55),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end}
 .hero-txt{padding-bottom:clamp(48px,7vw,104px)}
+.top{max-width:1180px;margin:0 auto clamp(28px,4vw,52px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:relative}
+.top img{height:44px;width:auto;border-radius:8px;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.top .btn{--h:44px;padding:8px 20px;font-size:15px;box-shadow:none}
+.top .btn::after{width:15px;height:15px}
 .date{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 18px 8px 14px;font-size:14px;font-weight:500;color:#e3ece6;margin-bottom:30px;backdrop-filter:blur(6px)}
 .date::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral2);box-shadow:0 0 0 0 rgba(240,138,116,.7);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(240,138,116,0)}100%{box-shadow:0 0 0 0 rgba(240,138,116,0)}}
@@ -196,6 +200,9 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
  .count span{font-size:11px;letter-spacing:.06em}
  .btn{width:100%;font-size:16px;padding-inline:20px;gap:10px;text-align:center}
  .signup .btn{font-size:16px;padding-inline:20px;--h:60px}
+ .top{margin-bottom:24px}
+ .top img{height:36px}
+ .top .btn{width:auto;--h:40px;padding:6px 16px;font-size:14px}
  h2{font-size:34px;margin-bottom:18px}
  .pain li{padding:18px 18px 18px 58px;font-size:17px}
  .pain li::before{left:18px;top:18px;font-size:21px}
@@ -235,6 +242,7 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
 <script>document.documentElement.classList.add('js')</script>
 
 <header class="band hero">
+ <nav class="top"><img src="logo.png" alt="Zasi Fokoua" width="233" height="70"><a class="btn js-reg" href="https://us02web.zoom.us/meeting/register/43cssx9vSGeQfFKJt1fHSw" target="_blank" rel="noopener">Anmelden</a></nav>
  <div class="wrap">
   <div class="hero-txt">
    <span class="date rv">Kostenloses Live-Webinar · Montag, 21. Dezember 2026 · 19 Uhr</span>
@@ -242,8 +250,8 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
    <p class="sub rv" style="--d:.16s">Finde deine Botschaft, zeig dich und gewinne Kunden, die zu dir passen.</p>
    <p class="quote rv" style="--d:.24s">„Das ist der rote Faden, den ich mir zum Start gewünscht hätte.“</p>
    <div class="cta-row rv" style="--d:.32s">
-    <a class="btn js-reg" href="#anmelden">Ja, ich bin dabei</a>
-    <span class="free">Kostenlos · live auf Zoom · ca. 75 Minuten</span>
+    <a class="btn js-reg" href="https://us02web.zoom.us/meeting/register/43cssx9vSGeQfFKJt1fHSw" target="_blank" rel="noopener">Ja, ich bin dabei</a>
+    <span class="free">Kostenlos · live online · ca. 75 Minuten</span>
    </div>
    <div class="count rv" style="--d:.4s" id="count" aria-label="Zeit bis zum Webinar"></div>
   </div>
@@ -271,7 +279,7 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
  <div class="wrap">
   <div class="learn-head rv">
    <h2>Das nimmst du mit</h2>
-   <a class="btn js-reg" href="#anmelden">Platz sichern</a>
+   <a class="btn js-reg" href="https://us02web.zoom.us/meeting/register/43cssx9vSGeQfFKJt1fHSw" target="_blank" rel="noopener">Platz sichern</a>
   </div>
   <div class="grid" id="learn"></div>
  </div>
@@ -323,9 +331,9 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
  <div class="wrap">
   <h2 class="rv">Sichere dir deinen Platz</h2>
   <p class="when rv" style="--d:.08s">Montag, 21. Dezember 2026 · 19 Uhr (deutsche Zeit)</p>
-  <div class="rv" style="--d:.16s"><a class="btn js-reg" id="reg" href="#anmelden">Jetzt kostenlos bei Zoom anmelden</a></div>
-  <p class="note">Nach der Anmeldung bekommst du deinen persönlichen Zugangslink per E-Mail.</p>
-  <p class="ph" id="ph">Platzhalter: Hier kommt der Zoom-Anmeldelink hin. Der Knopf funktioniert, sobald der Link eingetragen ist.</p>
+  <div class="rv" style="--d:.16s"><a class="btn js-reg" id="reg" href="https://us02web.zoom.us/meeting/register/43cssx9vSGeQfFKJt1fHSw" target="_blank" rel="noopener">Jetzt kostenlos anmelden</a></div>
+  <p class="note" id="how">Du wirst zu Zoom weitergeleitet. Nach der Anmeldung schickt dir Zoom deinen persönlichen Zugangslink per E-Mail.</p>
+  <p class="ph" id="ph" hidden>Die Anmeldung öffnet in Kürze.</p>
   <div class="task rv">
    <h3>Eine kleine Aufgabe vorab</h3>
    <p>Schreib dir einen Satz auf, den du über dich nie laut sagen würdest. Bring ihn mit. Wir arbeiten im Webinar damit.</p>
@@ -333,12 +341,14 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
  </div>
 </section>
 
-<footer>© 2026 Zasi · Der ehrliche Weg zur Sichtbarkeit und Freiheit</footer>
+<footer>© 2026 Zasi Fokoua · Der ehrliche Weg zur Sichtbarkeit und Freiheit</footer>
 
 <script>
 {
- // >>> ZOOM-LINK HIER EINTRAGEN (zwischen die Anführungszeichen) <<<
- const ZOOM_LINK = "";
+ // >>> ANMELDUNG: Zoom-Registrierungslink ODER WhatsApp-Nummer eintragen <<<
+ const ZOOM_LINK = "https://us02web.zoom.us/meeting/register/43cssx9vSGeQfFKJt1fHSw";
+ const WA_NUMBER = ""; // nur Ziffern mit Ländervorwahl, z. B. 4917612345678
+ const WA_TEXT = "Hallo Zasi, ich melde mich für dein Webinar am 21.12. um 19 Uhr an. Mein Name: ";
 
  const learn = [
   ["Deine Botschaft in einem Satz","Du gehst mit einem Satz raus, der sagt, wem du hilfst und warum gerade du."],
@@ -349,9 +359,11 @@ footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--s
  ];
  document.getElementById('learn').innerHTML = learn.map((x,i)=>`<div class="item rv" style="--d:${(i%3)*.08}s"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 
- if (ZOOM_LINK) {
-  document.querySelectorAll('.js-reg').forEach(a=>{a.href=ZOOM_LINK;a.target='_blank';a.rel='noopener'});
+ const regUrl = ZOOM_LINK || (WA_NUMBER ? "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT) : "");
+ if (regUrl) {
+  document.querySelectorAll('.js-reg').forEach(a=>{a.href=regUrl;a.target='_blank';a.rel='noopener'});
   document.getElementById('ph').hidden = true;
+  if (!ZOOM_LINK) { document.getElementById('reg').textContent = 'Per WhatsApp anmelden'; document.getElementById('how').textContent = 'Es öffnet sich WhatsApp mit einer fertigen Nachricht. Schick sie ab, dann bekommst du den Zugangslink von mir persönlich.'; }
  }
 
  const start = Date.UTC(2026,11,21,18,0,0); // 19 Uhr MEZ
