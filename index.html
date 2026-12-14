@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar Sichtbarkeit und Freiheit</title>
+<meta name="claude:search" content="Anmeldeseite für ein kostenloses Live-Webinar über ehrliche Sichtbarkeit für Coaches und Unternehmer. Besucher lesen, was sie lernen, wer das Webinar hält, und melden sich über einen Knopf an. Tiefgrüne und korallenrote Landingpage mit Porträtfotos und Countdown.">
+<meta name="theme-color" content="#0c3326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8f3,#0a1c16);
+ --ink:light-dark(#14221c,#eef3ef);
+ --soft:light-dark(#55645c,#a9b9b0);
+ --line:light-dark(#e6e0d5,#1f3d32);
+ --panel:light-dark(#f2ede4,#0f261e);
+ --card:light-dark(#ffffff,#122c23);
+ --green:#0c3326;--green2:#14493a;--coral:#e0644f;--coral2:#f08a74;--blush:#ffd9cf;
+ --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif;
+ --r:22px;--shadow:0 1px 2px rgba(12,51,38,.06),0 12px 32px -12px rgba(12,51,38,.18);
+ --ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:24px}
+h3{font-size:22px;line-height:1.2;margin-bottom:8px;letter-spacing:-.005em}
+em.acc{font-style:italic;color:var(--coral)}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,20px);position:relative}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+
+/* Button */
+.btn{--h:56px;position:relative;display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:var(--h);padding:14px 30px;border-radius:999px;background:var(--coral);color:#fff;font:600 17px/1 var(--sans);letter-spacing:.005em;text-decoration:none;border:0;cursor:pointer;
+ box-shadow:0 10px 24px -10px rgba(224,100,79,.75),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .2s}
+.btn::after{content:"";width:18px;height:18px;flex:none;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ transition:transform .35s var(--ease)}
+.btn:hover{background:#e86f5a;transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(224,100,79,.85),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover::after{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+
+/* Hero */
+.hero{background:var(--green);color:#f3f7f4;padding-top:clamp(36px,5vw,64px);padding-bottom:0;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(60% 70% at 85% 30%,rgba(224,100,79,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(31,110,84,.55),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero-txt{padding-bottom:clamp(48px,7vw,104px)}
+.date{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 18px 8px 14px;font-size:14px;font-weight:500;color:#e3ece6;margin-bottom:30px;backdrop-filter:blur(6px)}
+.date::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral2);box-shadow:0 0 0 0 rgba(240,138,116,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(240,138,116,0)}100%{box-shadow:0 0 0 0 rgba(240,138,116,0)}}
+.hero h1{font-size:clamp(44px,6.6vw,86px);line-height:.98;margin-bottom:26px;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--coral2)}
+.sub{font-size:clamp(19px,2vw,23px);line-height:1.5;color:#cfe0d6;max-width:32ch}
+.quote{position:relative;font:italic 500 clamp(18px,1.8vw,21px)/1.45 var(--serif);color:var(--blush);margin:30px 0 36px;padding-left:22px;border-left:2px solid rgba(240,138,116,.55);max-width:40ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.free{color:#a9c2b5;font-size:15px}
+.count{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.count div{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px 10px;text-align:center;min-width:88px}
+.count b{display:block;font:500 34px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
+.count span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a9c2b5}
+
+.photo{position:relative;align-self:end}
+.photo::before{content:"";position:absolute;inset:6% -8% auto auto;width:78%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(240,138,116,.5);z-index:0}
+.photo::after{content:"";position:absolute;left:-10%;top:18%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--coral) 0 2px,transparent 2.5px) 0 0/14px 14px;opacity:.55;z-index:0}
+.photo img{position:relative;z-index:1;border-radius:999px 999px 0 0;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%;box-shadow:0 -20px 60px -20px rgba(0,0,0,.45)}
+
+/* Pain */
+.pain .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pain .lead{position:sticky;top:48px}
+.pain .lead p{color:var(--soft);font-size:18px}
+.pain ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:p}
+.pain li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px 22px 76px;position:relative;font-size:18px;line-height:1.5;box-shadow:var(--shadow);transition:transform .4s var(--ease),border-color .3s}
+.pain li:hover{transform:translateX(6px);border-color:rgba(224,100,79,.45)}
+.pain li::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:22px;top:20px;font:italic 500 24px/1 var(--serif);color:var(--coral)}
+.pain .lead .end{font:500 clamp(22px,2.2vw,26px)/1.35 var(--serif);color:var(--ink);margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+
+/* Learn */
+.learn{background:var(--panel)}
+.learn-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.learn-head h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.item{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.item:nth-child(1),.item:nth-child(2){grid-column:span 3}
+.item:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(12,51,38,.06),0 24px 48px -20px rgba(12,51,38,.3)}
+.item .n{font:italic 500 64px/1 var(--serif);color:var(--coral);opacity:.9;margin-bottom:22px;font-variant-numeric:lining-nums}
+.item .n::before{content:"0"}
+.item h3{font-size:24px;margin-bottom:10px}
+.item p{color:var(--soft);margin:0}
+.item:nth-child(1){background:var(--green);color:#f3f7f4;border-color:transparent}
+.item:nth-child(1) p{color:#bcd0c4}
+.item:nth-child(1) .n{color:var(--coral2)}
+.item:nth-child(1)::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(240,138,116,.35)}
+
+/* About */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,7vw,110px);align-items:center}
+.pic{position:relative}
+.pic::before{content:"";position:absolute;inset:28px -28px -28px 28px;border-radius:var(--r);border:1.5px solid var(--coral);z-index:0}
+.pic img{position:relative;z-index:1;border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(12,51,38,.45)}
+.facts{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 30px}
+.facts div{flex:1 1 160px;background:var(--panel);border-radius:18px;padding:18px 20px}
+.facts b{display:block;font:500 60px/1 var(--serif);color:var(--coral);letter-spacing:-.03em;margin-bottom:6px}
+.facts span{color:var(--soft);font-size:15px}
+.about p{color:var(--soft);font-size:18px}
+.about .strong{font:italic 500 clamp(22px,2.3vw,28px)/1.3 var(--serif);color:var(--ink);margin-top:26px}
+
+/* Freedom image band */
+.frei{position:relative;min-height:clamp(380px,56vw,680px);background:#0c3326 url(frei.jpg) center 40%/cover;display:flex;align-items:flex-end;overflow:hidden}
+@supports (background-attachment:fixed){@media(min-width:1024px) and (hover:hover){.frei{background-attachment:fixed}}}
+.frei::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,18,0) 30%,rgba(6,24,18,.55) 65%,rgba(6,24,18,.92))}
+.frei p{position:relative;margin:0 auto;max-width:1180px;width:100%;padding:clamp(32px,5vw,72px) max(5vw,20px);color:#fff;font:500 clamp(26px,3.6vw,46px)/1.18 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.frei p::before{content:"";display:block;width:48px;height:3px;border-radius:3px;background:var(--coral);margin-bottom:22px}
+
+/* Fit */
+.fit .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px}
+.box{border-radius:var(--r);padding:clamp(28px,3vw,40px)}
+.box h3{font-size:26px;margin-bottom:20px}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.box li{position:relative;padding-left:40px;line-height:1.5}
+.box li::before{content:"";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:14px}
+.yes{background:var(--green);color:#f3f7f4;position:relative;overflow:hidden}
+.yes::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(224,100,79,.35),transparent 70%)}
+.yes li::before{background-color:var(--coral);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.no{background:var(--card);border:1px solid var(--line)}
+.no li{color:var(--soft)}
+.no li::before{background-color:var(--panel);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0644f' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+.honest{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:baseline;background:linear-gradient(90deg,rgba(224,100,79,.1),transparent 70%);border-left:3px solid var(--coral);border-radius:0 var(--r) var(--r) 0;padding:30px clamp(24px,3vw,40px)}
+.honest h3{font-style:italic;color:var(--coral);font-size:26px;margin:0;white-space:nowrap}
+.honest p{margin:0;max-width:75ch;font-size:18px}
+
+/* Signup */
+.signup{background:var(--green);color:#f3f7f4;text-align:center;overflow:hidden;isolation:isolate}
+.signup::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 50% 0%,rgba(224,100,79,.32),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(31,110,84,.6),transparent 70%)}
+.signup::after{content:"";position:absolute;left:50%;top:50%;width:min(900px,140vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 120px rgba(255,255,255,.015),0 0 0 240px rgba(255,255,255,.01);z-index:-1}
+.signup h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.025em}
+.signup p{margin-inline:auto;color:#cfe0d6}
+.signup .when{display:inline-block;font:500 clamp(20px,2.6vw,26px)/1.3 var(--serif);color:#fff;margin:0 0 34px;padding:12px 26px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05)}
+.signup .btn{--h:64px;font-size:18px;padding-inline:38px}
+.signup .note{margin-top:18px;font-size:15px;color:#a9c2b5}
+.ph{margin:24px auto 0;max-width:560px;border:1.5px dashed rgba(255,180,163,.7);border-radius:14px;padding:14px 18px;color:var(--blush);font-size:15px}
+.ph[hidden]{display:none}
+.task{margin:56px auto 0;max-width:640px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:28px 30px 26px 88px;text-align:left;position:relative;backdrop-filter:blur(6px)}
+.task::before{content:"";position:absolute;left:28px;top:28px;width:40px;height:40px;border-radius:12px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E") center/20px no-repeat}
+.task h3{font-size:24px}
+.task p{margin:0;color:#dbe7e0}
+footer{padding:34px max(5vw,20px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+
+/* Reveal on scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hero .wrap,.pain .wrap,.about .wrap,.fit .wrap{grid-template-columns:minmax(0,1fr)}
+ .photo{max-width:400px;width:82%;margin:0 auto;order:-1}
+ .hero-txt{padding-bottom:56px}
+ .pain .lead{position:static}
+ .pic{max-width:420px;margin-right:28px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .item,.item:nth-child(1),.item:nth-child(2){grid-column:auto}
+ .honest{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ body{font-size:16px}
+ .band{padding-block:64px}
+ .hero{padding-top:24px}
+ .photo{width:62%;max-width:260px}
+ .photo::before{inset:4% -10% auto auto}
+ .photo::after{width:60px;height:60px;left:-14%}
+ .hero-txt{padding-bottom:48px}
+ .date{border-radius:14px;align-items:flex-start;font-size:13px;line-height:1.45;padding:8px 14px 8px 12px;margin-bottom:22px}
+ .date::before{margin-top:6px}
+ .hero h1{font-size:40px;margin-bottom:18px}
+ .sub{font-size:18px}
+ .quote{margin:22px 0 26px;font-size:17px;padding-left:16px}
+ .free{width:100%;text-align:center}
+ .count{margin-top:28px;gap:10px}
+ .count div{min-width:0;flex:1;padding:10px 8px 8px}
+ .count b{font-size:28px}
+ .count span{font-size:11px;letter-spacing:.06em}
+ .btn{width:100%;font-size:16px;padding-inline:20px;gap:10px;text-align:center}
+ .signup .btn{font-size:16px;padding-inline:20px;--h:60px}
+ h2{font-size:34px;margin-bottom:18px}
+ .pain li{padding:18px 18px 18px 58px;font-size:17px}
+ .pain li::before{left:18px;top:18px;font-size:21px}
+ .learn-head{margin-bottom:24px}
+ .item{padding:24px 22px}
+ .item .n{font-size:44px;margin-bottom:14px}
+ .item h3{font-size:22px}
+ .pic{margin:0 20px 48px 0}
+ .pic::before{inset:18px -18px -18px 18px}
+ .facts{gap:12px;margin-bottom:24px}
+ .facts div{flex:1 1 0;padding:16px}
+ .facts b{font-size:46px}
+ .facts span{font-size:14px;line-height:1.35;display:block}
+ .about p{font-size:17px}
+ .frei{min-height:460px;background-position:50% 30%}
+ .frei::before{background:linear-gradient(180deg,rgba(6,24,18,0) 35%,rgba(6,24,18,.7) 62%,rgba(6,24,18,.95))}
+ .frei p{font-size:24px;padding-bottom:36px}
+ .box h3{font-size:23px}
+ .honest{padding:24px 22px}
+ .honest h3{font-size:23px}
+ .honest p{font-size:17px}
+ .signup h2{font-size:40px}
+ .signup .when{border-radius:16px;font-size:19px;padding:10px 18px;text-wrap:balance}
+ .date{text-wrap:balance}
+ .task{padding:24px 22px;margin-top:44px}
+ .task::before{position:static;display:block;margin-bottom:16px}
+ .task h3{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="hero-txt">
+   <span class="date rv">Kostenloses Live-Webinar · Montag, 21. Dezember 2026 · 19 Uhr</span>
+   <h1 class="rv" style="--d:.08s">Der ehrliche Weg zur <em>Sichtbarkeit und Freiheit</em></h1>
+   <p class="sub rv" style="--d:.16s">Finde deine Botschaft, zeig dich und gewinne Kunden, die zu dir passen.</p>
+   <p class="quote rv" style="--d:.24s">„Das ist der rote Faden, den ich mir zum Start gewünscht hätte.“</p>
+   <div class="cta-row rv" style="--d:.32s">
+    <a class="btn js-reg" href="#anmelden">Ja, ich bin dabei</a>
+    <span class="free">Kostenlos · live auf Zoom · ca. 75 Minuten</span>
+   </div>
+   <div class="count rv" style="--d:.4s" id="count" aria-label="Zeit bis zum Webinar"></div>
+  </div>
+  <div class="photo rv" style="--d:.12s"><img src="hero.jpg" alt="Zasi lächelt in die Kamera" width="1100" height="1647" fetchpriority="high"></div>
+ </div>
+</header>
+
+<section class="band pain">
+ <div class="wrap">
+  <div class="lead rv">
+   <h2>Kennst du das?</h2>
+   <p>Du willst dich als Coach oder Unternehmer:in sichtbar machen. Aber jeden Tag verspricht dir jemand anderes den schnellen Weg: noch ein Kurs, noch eine Methode, noch ein Funnel.</p>
+   <p class="end">Wenn du dich hier wiederfindest, bist du nicht zu spät und nicht zu leise. Dir fehlt nur ein klarer Weg.</p>
+  </div>
+  <ul>
+   <li class="rv">Du weißt viel, aber du weißt nicht, womit du anfangen sollst.</li>
+   <li class="rv" style="--d:.08s">Du postest ab und zu, aber es meldet sich niemand.</li>
+   <li class="rv" style="--d:.16s">Du fühlst dich unwohl, über dich und deine Erfolge zu sprechen.</li>
+   <li class="rv" style="--d:.24s">Du hast Zertifikate, aber noch keine Kunden, die wirklich zu dir passen.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band learn">
+ <div class="wrap">
+  <div class="learn-head rv">
+   <h2>Das nimmst du mit</h2>
+   <a class="btn js-reg" href="#anmelden">Platz sichern</a>
+  </div>
+  <div class="grid" id="learn"></div>
+ </div>
+</section>
+
+<section class="band about">
+ <div class="wrap">
+  <div class="pic rv"><img src="online.jpg" alt="Zasi arbeitet lächelnd am Laptop auf einer Terrasse" width="900" height="1347" loading="lazy"></div>
+  <div class="rv" style="--d:.1s">
+   <h2>Wer ich bin</h2>
+   <div class="facts">
+    <div><b>15</b><span>Jahre in Deutschland</span></div>
+    <div><b>8</b><span>Jahre Coaching-Business</span></div>
+   </div>
+   <p>Ich bin Zasi. Ich kam mit einem Jahr Deutschkurs, habe Ingenieurwesen studiert und als Ingenieur gearbeitet. Bis ich 26 war, war ich schüchtern. Ein einziges Gespräch mit einem deutschen Coach hat das verändert.</p>
+   <p>Heute begleite ich Menschen dabei, sichtbar zu werden, und reise jedes Jahr mit Ingenieuren, Coaches und Ärzten nach Kamerun.</p>
+   <p class="strong">Ich zeige dir nicht den schnellsten Weg. Ich zeige dir den ehrlichen.</p>
+  </div>
+ </div>
+</section>
+
+<div class="frei" role="img" aria-label="Zasi breitet am Strand die Arme aus">
+ <p class="rv">Sichtbarkeit ist die Tür zu Kunden, die zu dir passen, und zu der Freiheit, so zu leben, wie du willst.</p>
+</div>
+
+<section class="band fit">
+ <div class="wrap">
+  <h2 class="rv" style="grid-column:1/-1">Für wen das Webinar ist</h2>
+  <div class="box yes rv">
+   <h3>Passt zu dir, wenn du</h3>
+   <ul>
+    <li>Coach, Berater:in, Unternehmer:in oder angehender Coach bist</li>
+    <li>online sichtbar werden willst, ohne dich zu verstellen</li>
+    <li>nach Klarheit suchst statt nach noch mehr Input</li>
+   </ul>
+  </div>
+  <div class="box no rv" style="--d:.1s">
+   <h3>Passt nicht, wenn du</h3>
+   <ul><li>einen Trick suchst, mit dem du ohne Arbeit in 30 Tagen reich wirst</li></ul>
+  </div>
+  <div class="honest rv">
+   <h3>Ehrlich gesagt</h3>
+   <p>Das Webinar ist kostenlos und voller Inhalt. Am Ende stelle ich dir vor, wie du mit mir weiterarbeiten kannst. Wenn das nicht für dich ist, gehst du trotzdem mit deinem roten Faden nach Hause.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band signup" id="anmelden">
+ <div class="wrap">
+  <h2 class="rv">Sichere dir deinen Platz</h2>
+  <p class="when rv" style="--d:.08s">Montag, 21. Dezember 2026 · 19 Uhr (deutsche Zeit)</p>
+  <div class="rv" style="--d:.16s"><a class="btn js-reg" id="reg" href="#anmelden">Jetzt kostenlos bei Zoom anmelden</a></div>
+  <p class="note">Nach der Anmeldung bekommst du deinen persönlichen Zugangslink per E-Mail.</p>
+  <p class="ph" id="ph">Platzhalter: Hier kommt der Zoom-Anmeldelink hin. Der Knopf funktioniert, sobald der Link eingetragen ist.</p>
+  <div class="task rv">
+   <h3>Eine kleine Aufgabe vorab</h3>
+   <p>Schreib dir einen Satz auf, den du über dich nie laut sagen würdest. Bring ihn mit. Wir arbeiten im Webinar damit.</p>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Zasi · Der ehrliche Weg zur Sichtbarkeit und Freiheit</footer>
+
+<script>
+{
+ // >>> ZOOM-LINK HIER EINTRAGEN (zwischen die Anführungszeichen) <<<
+ const ZOOM_LINK = "";
+
+ const learn = [
+  ["Deine Botschaft in einem Satz","Du gehst mit einem Satz raus, der sagt, wem du hilfst und warum gerade du."],
+  ["Die 3 Sätze, mit denen Experten sich kleinmachen","Und was du stattdessen sagst, ohne anzugeben."],
+  ["Zeigen ohne Verbiegen","Wie du über deine Geschichte und Erfolge sprichst, sodass es sich ehrlich anfühlt."],
+  ["Der rote Faden für deinen Start","Welche Schritte zuerst kommen und welche du getrost ignorieren darfst."],
+  ["Dein erstes Video in 7 Tagen","Eine einfache Formel, die du direkt nach dem Webinar nutzen kannst."]
+ ];
+ document.getElementById('learn').innerHTML = learn.map((x,i)=>`<div class="item rv" style="--d:${(i%3)*.08}s"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+
+ if (ZOOM_LINK) {
+  document.querySelectorAll('.js-reg').forEach(a=>{a.href=ZOOM_LINK;a.target='_blank';a.rel='noopener'});
+  document.getElementById('ph').hidden = true;
+ }
+
+ const start = Date.UTC(2026,11,21,18,0,0); // 19 Uhr MEZ
+ const el = document.getElementById('count');
+ const tick = () => {
+  let s = Math.floor((start - Date.now())/1000);
+  if (s <= 0) { el.innerHTML = s > -5400 ? '<div><b>Live</b><span>jetzt</span></div>' : ''; return; }
+  const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+  el.innerHTML = [[d,'Tage'],[h,'Stunden'],[m,'Minuten']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+ };
+ tick(); setInterval(tick, 30000);
+
+ // Sanftes Einblenden beim Scrollen
+ const rv = document.querySelectorAll('.rv');
+ if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  rv.forEach(x=>io.observe(x));
+ } else rv.forEach(x=>x.classList.add('in'));
+}
+</script>
+</body>
+</html>
